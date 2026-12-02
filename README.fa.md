@@ -1,3 +1,15 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="agentfence" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/mrzroot/agentfence/releases"><img alt="آخرین نسخه" src="https://img.shields.io/github/v/release/mrzroot/agentfence?style=flat-square"></a>
+  <a href="LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/github/license/mrzroot/agentfence?style=flat-square"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776ab?style=flat-square">
+  <img alt="بدون وابستگی" src="https://img.shields.io/badge/dependencies-none-brightgreen?style=flat-square">
+  <a href="https://github.com/mrzroot/agentfence/commits"><img alt="آخرین کمیت" src="https://img.shields.io/github/last-commit/mrzroot/agentfence?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://mrzroot.github.io/agentfence/?lang=fa">سایت معرفی</a> · <a href="README.md">English README</a> · <a href="CHANGELOG.md">تغییرات</a> · <a href="LICENSE">مجوز</a></p>
+
 # agentfence (ایجنت‌فنس)
 
 > **فایروال قابلیت‌ها، شبیه‌ساز Blast Radius و دفتر کل ممیزی مقاوم در برابر دستکاری برای ایجنت‌های هوش مصنوعی**
