@@ -4,11 +4,48 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, Iterator, List
 
 GENESIS_HASH = "0" * 64
+
+
+@contextmanager
+def _exclusive_lock(p: Path) -> Iterator[None]:
+    """Cross-process/thread lock held on a sidecar ``<ledger>.lock`` file.
+
+    A sidecar is used so that Windows' mandatory byte locks never block readers
+    of the ledger itself (e.g. ``verify_ledger`` running concurrently).
+    """
+    with open(f"{p}.lock", "a+b") as lf:
+        if os.name == "nt":
+            import msvcrt
+
+            lf.seek(0)
+            while True:  # LK_LOCK would back off a full second per retry
+                try:
+                    msvcrt.locking(lf.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    time.sleep(0.005)
+            try:
+                yield
+            finally:
+                lf.seek(0)
+                msvcrt.locking(lf.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            # flock (not lockf) so threads with separate handles also exclude each other
+            fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
 
 def _compute_hash(record_without_hash: Dict[str, Any]) -> str:
@@ -19,24 +56,26 @@ def _compute_hash(record_without_hash: Dict[str, Any]) -> str:
 def append_ledger(ledger_path: str | Path, entry: Dict[str, Any]) -> Dict[str, Any]:
     p = Path(ledger_path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    prev_hash = GENESIS_HASH
-    seq = 1
-    if p.exists():
-        lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
-        if lines:
-            last = json.loads(lines[-1])
-            prev_hash = last["hash"]
-            seq = int(last["seq"]) + 1
+    # read-last-hash + append must be atomic, or concurrent writers fork the chain
+    with _exclusive_lock(p):
+        prev_hash = GENESIS_HASH
+        seq = 1
+        if p.exists():
+            lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+            if lines:
+                last = json.loads(lines[-1])
+                prev_hash = last["hash"]
+                seq = int(last["seq"]) + 1
 
-    body = {
-        "seq": seq,
-        "ts": datetime.now(timezone.utc).isoformat(),
-        "prev_hash": prev_hash,
-        **entry,
-    }
-    record = {**body, "hash": _compute_hash(body)}
-    with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        body = {
+            "seq": seq,
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "prev_hash": prev_hash,
+            **entry,
+        }
+        record = {**body, "hash": _compute_hash(body)}
+        with p.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
     return record
 
 
