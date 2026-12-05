@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/banner.svg" alt="agentfence" width="100%"></p>
+<p align="center"><a href="https://mrzroot.github.io/showcase/agentfence/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="agentfence (ایجنت‌فنس): Capability firewall for agents" width="100%"></picture></a></p>
 
 <p align="center">
   <a href="https://github.com/mrzroot/agentfence/releases"><img alt="آخرین نسخه" src="https://img.shields.io/github/v/release/mrzroot/agentfence?style=flat-square"></a>
