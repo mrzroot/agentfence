@@ -72,7 +72,7 @@ html[data-theme=dark] .mrz-tt .i-moon,html:not([data-theme=dark]) .mrz-tt .i-sun
             <a class="btn btn-primary" href="#firewall-lab" data-i18n="ctaLab">Test Firewall &amp; Ledger</a>
             <a class="btn" href="https://github.com/mrzroot/agentfence#readme" target="_blank" rel="noopener" data-i18n="ctaRepo">View Source &amp; Tests</a>
           </div>
-          <pre class="cli-block"><code>pip install .
+          <pre class="cli-block" tabindex="0"><code>pip install .
 agentfence check "git push --force origin main" --json
 agentfence run --ledger .agentfence/audit.jsonl -- pytest -q
 agentfence verify-ledger .agentfence/audit.jsonl</code></pre>
@@ -108,7 +108,7 @@ agentfence verify-ledger .agentfence/audit.jsonl</code></pre>
             <button type="button" class="btn btn-primary" id="checkBtn" data-i18n="checkBtn">Evaluate &amp; Append</button>
           </div>
           <div id="verdictPill" class="verdict-pill deny" aria-live="polite"></div>
-          <pre id="checkOut" class="json-out"></pre>
+          <pre id="checkOut" class="json-out" tabindex="0"></pre>
         </article>
 
         <article class="panel">
@@ -162,7 +162,7 @@ agentfence verify-ledger .agentfence/audit.jsonl</code></pre>
 
       <section class="panel" style="margin-bottom:26px" aria-labelledby="cli-h3">
         <h3 id="cli-h3" data-i18n="cliRefTitle">CLI Subcommands &amp; Exit Codes</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <thead>
               <tr><th>Command</th><th>Flags</th><th>Exit Codes</th></tr>
